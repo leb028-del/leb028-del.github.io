@@ -309,8 +309,11 @@ export default function WorkBreakdownView({
                           const compactTwoIssue =
                             issuesToRender.length > 1 &&
                             !(
-                              work.slug === "satellite-compositing" &&
-                              layer.id === "additional-lighting"
+                              (work.slug === "satellite-compositing" &&
+                                layer.id === "additional-lighting") ||
+                              (work.slug === "3d-compositing-toys" &&
+                                (layer.id === "aov-comp" ||
+                                  layer.id === "roto-grade"))
                             );
                           return (
                             <div

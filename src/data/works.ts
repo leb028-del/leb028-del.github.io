@@ -228,7 +228,7 @@ export const worksData: WorkItem[] = [
             challenge: {
               ja: "プラスチック製のおもちゃ、サッカーボール、ブロックなど素材が多様であり、室内光に対する==質感や反射の強さがオブジェクトごとに異なっていました==。",
               en: "Different toy materials (plastic, soccer ball, wooden blocks) required ==distinct specular reflections and surface shading== under the indoor light.",
-              ko: "장난감, 축구공, 블록 등 ==오브젝트별 재질과 반사 강도가 상이==하여 일괄적인 톤 보정이 어려움",
+              ko: "장난감, 축구공 등 ==오브젝트별 재질과 반사 강도가 상이==하여 일괄적인 톤 보정이 어려움",
             },
             solution: {
               ja: "==Cryptomatteパスを別途出力==して各おもちゃごとに==マスクを分離==し、個別にGradeを調整することで素材ごとの質感を自然に整えました。",

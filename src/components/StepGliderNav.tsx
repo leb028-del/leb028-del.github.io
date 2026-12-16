@@ -104,10 +104,10 @@ export default function StepGliderNav({
       <div className="relative">
         {splitAt !== null ? (
           <div className="flex flex-col">
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-1 sm:gap-x-8">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-1 sm:flex-nowrap sm:justify-between sm:gap-x-4">
               {items.slice(0, splitAt).map((item, idx) => renderItem(item, idx))}
             </div>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-1 sm:gap-x-8">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-1 sm:flex-nowrap sm:justify-between sm:gap-x-4">
               {items
                 .slice(splitAt)
                 .map((item, offset) => renderItem(item, splitAt + offset))}

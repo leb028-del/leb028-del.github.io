@@ -55,52 +55,69 @@ export default function StepGliderNav({
     return () => window.removeEventListener("resize", updateIndicator);
   }, [activeIndex, items]);
 
+  const renderItem = (item: StepGliderItem, idx: number) => {
+    const inputId = `${groupId}-step-${item.id}`;
+    const isActive = idx === activeIndex;
+    const isHovered = idx === hoveredIdx;
+
+    return (
+      <React.Fragment key={item.id}>
+        <input
+          id={inputId}
+          name={`${groupId}-radio`}
+          type="radio"
+          checked={isActive}
+          onChange={() => onSelect(idx)}
+          className="sr-only"
+        />
+        <label
+          ref={(el) => {
+            labelRefs.current[idx] = el;
+          }}
+          htmlFor={inputId}
+          onMouseEnter={() => setHoveredIdx(idx)}
+          onMouseLeave={() => setHoveredIdx(null)}
+          className="relative shrink-0 cursor-pointer select-none whitespace-nowrap py-3.5 text-sm transition-colors duration-300 sm:text-base"
+          style={{
+            color: isActive ? "#f59e0b" : isHovered ? "#fbbf24" : "#71717a",
+            fontWeight: isActive ? 600 : 400,
+          }}
+        >
+          {item.label}
+        </label>
+      </React.Fragment>
+    );
+  };
+
+  const splitAt =
+    breakAfterIndex !== undefined &&
+    breakAfterIndex >= 0 &&
+    breakAfterIndex < items.length - 1
+      ? breakAfterIndex + 1
+      : null;
+
   return (
     <nav
       aria-label={ariaLabel}
       className="sticky top-16 z-30 mb-8 border-b border-[#272730]/80 bg-[#111114]/95 backdrop-blur-md"
     >
-      <div className="relative flex flex-wrap items-center gap-x-6 gap-y-1 sm:gap-x-8">
-        {items.map((item, idx) => {
-          const inputId = `${groupId}-step-${item.id}`;
-          const isActive = idx === activeIndex;
-          const isHovered = idx === hoveredIdx;
-
-          return (
-            <React.Fragment key={item.id}>
-              <input
-                id={inputId}
-                name={`${groupId}-radio`}
-                type="radio"
-                checked={isActive}
-                onChange={() => onSelect(idx)}
-                className="sr-only"
-              />
-              <label
-                ref={(el) => {
-                  labelRefs.current[idx] = el;
-                }}
-                htmlFor={inputId}
-                onMouseEnter={() => setHoveredIdx(idx)}
-                onMouseLeave={() => setHoveredIdx(null)}
-                className="relative shrink-0 cursor-pointer select-none whitespace-nowrap py-3.5 text-sm transition-colors duration-300 sm:text-base"
-                style={{
-                  color: isActive
-                    ? "#f59e0b"
-                    : isHovered
-                      ? "#fbbf24"
-                      : "#71717a",
-                  fontWeight: isActive ? 600 : 400,
-                }}
-              >
-                {item.label}
-              </label>
-              {breakAfterIndex !== undefined && idx === breakAfterIndex && (
-                <div className="hidden basis-full sm:block" aria-hidden="true" />
-              )}
-            </React.Fragment>
-          );
-        })}
+      <div className="relative">
+        {splitAt !== null ? (
+          <div className="flex flex-col">
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-1 sm:gap-x-8">
+              {items.slice(0, splitAt).map((item, idx) => renderItem(item, idx))}
+            </div>
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-1 sm:gap-x-8">
+              {items
+                .slice(splitAt)
+                .map((item, offset) => renderItem(item, splitAt + offset))}
+            </div>
+          </div>
+        ) : (
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1 sm:gap-x-8">
+            {items.map((item, idx) => renderItem(item, idx))}
+          </div>
+        )}
 
         {/* Horizontal Glowing Amber Glider */}
         {indicator.width > 0 && (

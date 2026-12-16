@@ -237,6 +237,11 @@ export default function WorkBreakdownView({
           activeIndex={activeLayerIdx}
           onSelect={handleSelectStage}
           ariaLabel={dict.breakdown.layersTitle}
+          breakAfterIndex={
+            work.slug === "satellite-compositing" && locale === "ja"
+              ? 4
+              : undefined
+          }
         />
 
         {/* Active Stage */}

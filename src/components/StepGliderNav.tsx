@@ -16,6 +16,7 @@ interface StepGliderNavProps {
   activeIndex: number;
   onSelect: (index: number) => void;
   ariaLabel?: string;
+  breakAfterIndex?: number;
 }
 
 export default function StepGliderNav({
@@ -23,6 +24,7 @@ export default function StepGliderNav({
   activeIndex,
   onSelect,
   ariaLabel = "Step navigation",
+  breakAfterIndex,
 }: StepGliderNavProps) {
   const groupId = useId();
   const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
@@ -93,6 +95,9 @@ export default function StepGliderNav({
               >
                 {item.label}
               </label>
+              {breakAfterIndex !== undefined && idx === breakAfterIndex && (
+                <div className="hidden basis-full sm:block" aria-hidden="true" />
+              )}
             </React.Fragment>
           );
         })}

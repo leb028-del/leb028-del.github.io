@@ -77,7 +77,7 @@ export default function StepGliderNav({
           htmlFor={inputId}
           onMouseEnter={() => setHoveredIdx(idx)}
           onMouseLeave={() => setHoveredIdx(null)}
-          className="relative shrink-0 cursor-pointer select-none whitespace-nowrap py-3.5 text-sm transition-colors duration-300 sm:text-base"
+          className="relative w-fit shrink-0 cursor-pointer justify-self-start select-none whitespace-nowrap py-3.5 text-sm transition-colors duration-300 sm:text-base"
           style={{
             color: isActive ? "#f59e0b" : isHovered ? "#fbbf24" : "#71717a",
             fontWeight: isActive ? 600 : 400,
@@ -103,15 +103,8 @@ export default function StepGliderNav({
     >
       <div className="relative">
         {splitAt !== null ? (
-          <div className="flex flex-col">
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-1 sm:flex-nowrap sm:justify-between sm:gap-x-4">
-              {items.slice(0, splitAt).map((item, idx) => renderItem(item, idx))}
-            </div>
-            <div className="flex flex-wrap items-center gap-x-6 gap-y-1 sm:flex-nowrap sm:justify-between sm:gap-x-4">
-              {items
-                .slice(splitAt)
-                .map((item, offset) => renderItem(item, splitAt + offset))}
-            </div>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-5">
+            {items.map((item, idx) => renderItem(item, idx))}
           </div>
         ) : (
           <div className="flex flex-wrap items-center gap-x-6 gap-y-1 sm:gap-x-8">
